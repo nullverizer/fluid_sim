@@ -21,14 +21,14 @@
   // type: select | bool | range | color | button
   // host: false keeps a setting out of the wallpaper-host property lists.
   var SCHEMA = [
-    { key: 'quality', label: 'Quality', type: 'select', default: 'auto',
+    { key: 'quality', label: 'Quality', type: 'select', default: 'ultrahigh',
       options: [['auto', 'Auto'], ['ultralow', 'Ultra low'], ['low', 'Low'], ['medium', 'Medium'], ['high', 'High'], ['ultrahigh', 'Ultra high']] },
     { key: 'iterations', label: 'Solver iterations (0 = quality default)', type: 'range', min: 0, max: 50, step: 1, default: 0 },
     { key: 'showParticles', label: 'Show particles', type: 'bool', default: true },
     { key: 'showDye', label: 'Show dye', type: 'bool', default: true },
     { key: 'interaction', label: 'Mouse', type: 'select', default: 'hover',
       options: [['hover', 'Stir on move'], ['drag', 'Stir on click-drag'], ['none', 'Ignore mouse']] },
-    { key: 'autopilot', label: 'Animate when idle', type: 'bool', default: true },
+    { key: 'autopilot', label: 'Animate when idle', type: 'bool', default: false },
     { key: 'idleDelay', label: 'Idle delay (seconds)', type: 'range', min: 0, max: 60, step: 1, default: 3 },
     { key: 'autopilotCount', label: 'Idle stirrers', type: 'range', min: 1, max: 4, step: 1, default: 2 },
     { key: 'autopilotSpeed', label: 'Idle stir speed', type: 'range', min: 0.2, max: 3, step: 0.05, default: 1 },

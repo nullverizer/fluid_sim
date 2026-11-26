@@ -20,7 +20,7 @@
         "order": 1,
         "text": "Quality",
         "type": "combo",
-        "value": "auto",
+        "value": "ultrahigh",
         "options": [
           {
             "label": "Auto",
@@ -95,7 +95,7 @@
         "order": 6,
         "text": "Animate when idle",
         "type": "bool",
-        "value": true
+        "value": false
       },
       "idledelay": {
         "order": 7,

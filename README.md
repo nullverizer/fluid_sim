@@ -1,6 +1,6 @@
 # fluid_sim
 
-A real-time GPU fluid simulation with up to a million particles, made to run in a browser tab or as a live desktop wallpaper. Move the mouse to stir it. When you leave it alone, it stirs itself.
+A real-time GPU fluid simulation with up to a million particles, made to run in a browser tab or as a live desktop wallpaper. Move the mouse to stir it. It can optionally stir itself when you leave it alone.
 
 ![Screenshot](docs/screenshot.jpg)
 
@@ -10,7 +10,7 @@ This is a rebuild of [haxiomic/GPU-Fluid-Experiments](https://github.com/haxiomi
 
 - **No toolchain.** Five small script files, loaded with plain `<script>` tags, so it also works from `file://` inside wallpaper apps.
 - **Same simulation.** The solver (semi-Lagrangian advection, Jacobi pressure solve, free-slip walls), the particle step, the quality presets and the default colours are ported from the original shaders.
-- **Wallpaper features.** An idle autopilot that draws strokes on its own, a "stir on mouse move" mode (you can't click-drag on most desktops), Wallpaper Engine and Lively settings, an FPS cap, and a slow particle refresh so the particles don't clump after hours of running.
+- **Wallpaper features.** An optional idle autopilot that draws strokes on its own (off by default), a "stir on mouse move" mode (you can't click-drag on most desktops), Wallpaper Engine and Lively settings, an FPS cap, and a slow particle refresh so the particles don't clump after hours of running.
 - **Frame-rate independent.** Fading and damping are scaled by frame time, so it looks the same at 30, 60 or 144 fps. Long frames (a tab returning from the background) are clamped so the fluid can't blow up.
 - **WebGL 2 first,** with a WebGL 1 fallback. It uses half-float textures for the fluid and full float only where precision matters (particle positions).
 - **Settings everywhere.** One settings list drives URL parameters, the in-page panel, and the Wallpaper Engine and Lively property lists.
@@ -47,8 +47,8 @@ There are two entry pages:
 
 | Page | Use |
 | --- | --- |
-| `index.html` | Website mode. A settings button fades in when you move the mouse (or press `H`). |
-| `wallpaper.html` | Wallpaper mode. No UI, quality auto-adjusts. Use this one in wallpaper apps. |
+| `index.html` | Website mode, with a settings panel (see [Settings panel](#settings-panel)). |
+| `wallpaper.html` | Wallpaper mode. No settings panel. Use this one in wallpaper apps, and change settings there or with URL parameters. |
 
 ## Use it as a wallpaper
 
@@ -81,11 +81,11 @@ The settings panel on `index.html` has a **Copy link with these settings** butto
 
 | Parameter | Default | Meaning |
 | --- | --- | --- |
-| `quality` (or `q`) | `auto` | `auto`, `ultralow`, `low`, `medium`, `high`, `ultrahigh`. Auto starts at medium and steps down if the frame rate stays below `minFps`. |
+| `quality` (or `q`) | `ultrahigh` | `auto`, `ultralow`, `low`, `medium`, `high`, `ultrahigh`. Auto starts at medium and steps down if the frame rate stays below `minFps`. If ultra high is too slow on your GPU, try `high` or `auto`. |
 | `iterations` | `0` | Pressure solver iterations, 1 to 50. 0 uses the quality preset. |
 | `showParticles`, `showDye` | `1` | Show or hide each layer. |
 | `interaction` | `hover` | `hover` stirs whenever the mouse moves, `drag` only while a button is held (the original behaviour), `none` ignores the mouse. |
-| `autopilot` | `1` | Animate on its own when there's no input. |
+| `autopilot` | `0` | Animate on its own when there's no input. |
 | `idleDelay` | `3` | Seconds without input before the autopilot takes over. 0 means it always runs. |
 | `autopilotCount` | `2` | Number of invisible stirrers, 1 to 4. |
 | `autopilotSpeed` | `1` | Stirrer speed multiplier. |
@@ -102,10 +102,20 @@ The settings panel on `index.html` has a **Copy link with these settings** butto
 | `fluidScale` | | Fluid grid size relative to the window (for example `0.25`), overriding the preset. |
 | `dpr` | `1` | Canvas pixel ratio. `device` renders at the screen's native density (sharper, slower). |
 | `minFps` | `22` | Auto quality steps down below this average. |
-| `ui` | `1` on index, `0` on wallpaper | Show the settings button. |
+| `ui` | `1` on index, `0` on wallpaper | Enable the settings panel. |
 | `stats` | `0` | Show an FPS and grid-size readout. |
 
 Keyboard (when the page has focus): `R` reset, `S` stop the fluid, `P` particles on/off, `D` dye on/off, `A` idle animation on/off, `H` settings panel.
+
+### Settings panel
+
+On `index.html` the panel is hidden and nothing is drawn over the fluid. To open it:
+
+- **Double-click** (or double-tap) anywhere on the fluid, or
+- press **`H`**, or
+- move the pointer into the **bottom-right corner**, where a small gear button appears, and click it.
+
+Close it with a click anywhere on the fluid, **`Esc`**, **`H`**, the **×** button, or another double-click. Add `?ui=0` to the URL to turn the panel off completely.
 
 ## Project layout
 

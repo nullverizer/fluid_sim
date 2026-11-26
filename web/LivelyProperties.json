@@ -2,7 +2,7 @@
   "quality": {
     "type": "dropdown",
     "text": "Quality",
-    "value": 0,
+    "value": 5,
     "items": [
       "Auto",
       "Ultra low",
@@ -43,7 +43,7 @@
   "autopilot": {
     "type": "checkbox",
     "text": "Animate when idle",
-    "value": true
+    "value": false
   },
   "idleDelay": {
     "type": "slider",

@@ -116,7 +116,7 @@
     footer.appendChild(copy);
     footer.appendChild(defaultsBtn);
     var credit = el('p', 'fs-credit');
-    credit.innerHTML = 'Keys: R reset · S stop fluid · P particles · D dye · A idle animation · H panel.<br>' +
+    credit.innerHTML = 'Double-click or H to show/hide this panel.<br>Keys: R reset · S stop fluid · P particles · D dye · A idle animation.<br>' +
       'Based on <a href="https://github.com/haxiomic/GPU-Fluid-Experiments" target="_blank" rel="noopener">GPU-Fluid-Experiments</a> by haxiomic (GPL-3.0).';
     footer.appendChild(credit);
     panel.appendChild(footer);
@@ -150,16 +150,37 @@
       if (e.key === 'Escape') toggle(false);
     });
 
-    // Fade the button out when the mouse is still.
-    var hideTimer;
-    function wake() {
-      button.classList.add('fs-visible');
-      clearTimeout(hideTimer);
-      hideTimer = setTimeout(function () { button.classList.remove('fs-visible'); }, 2500);
+    // Double-click (or double-tap) anywhere on the fluid toggles the panel.
+    var lastTap = 0, closedAt = -1e9;
+    window.addEventListener('pointerup', function (e) {
+      if (e.target && e.target.closest && e.target.closest('.fs-ui')) return;
+      var t = performance.now();
+      if (t - closedAt < 500) { lastTap = 0; return; } // that click just closed the panel
+      if (t - lastTap < 350) { toggle(); lastTap = 0; } else lastTap = t;
+    });
+
+    // Clicking on the fluid while the panel is open closes it.
+    window.addEventListener('pointerdown', function (e) {
+      if (panel.hidden || (e.target && e.target.closest && e.target.closest('.fs-ui'))) return;
+      toggle(false);
+      closedAt = performance.now();
+    });
+
+    // The settings button stays hidden until the pointer reaches the
+    // bottom-right corner, so it never shows up while you're stirring.
+    var CORNER = 96, hideTimer;
+    function inCorner(e) { return e.clientX > window.innerWidth - CORNER && e.clientY > window.innerHeight - CORNER; }
+    function corner(e) {
+      if (inCorner(e)) {
+        clearTimeout(hideTimer);
+        hideTimer = null;
+        button.classList.add('fs-visible');
+      } else if (button.classList.contains('fs-visible') && !hideTimer) {
+        hideTimer = setTimeout(function () { button.classList.remove('fs-visible'); hideTimer = null; }, 1200);
+      }
     }
-    window.addEventListener('pointermove', wake, { passive: true });
-    window.addEventListener('pointerdown', wake, { passive: true });
-    wake();
+    window.addEventListener('pointermove', corner, { passive: true });
+    window.addEventListener('pointerdown', corner, { passive: true });
   }
 
   FS.ui = { attach: attach };
