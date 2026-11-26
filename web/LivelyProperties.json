@@ -1,0 +1,163 @@
+{
+  "quality": {
+    "type": "dropdown",
+    "text": "Quality",
+    "value": 0,
+    "items": [
+      "Auto",
+      "Ultra low",
+      "Low",
+      "Medium",
+      "High",
+      "Ultra high"
+    ]
+  },
+  "iterations": {
+    "type": "slider",
+    "text": "Solver iterations (0 = quality default)",
+    "min": 0,
+    "max": 50,
+    "step": 1,
+    "value": 0
+  },
+  "showParticles": {
+    "type": "checkbox",
+    "text": "Show particles",
+    "value": true
+  },
+  "showDye": {
+    "type": "checkbox",
+    "text": "Show dye",
+    "value": true
+  },
+  "interaction": {
+    "type": "dropdown",
+    "text": "Mouse",
+    "value": 0,
+    "items": [
+      "Stir on move",
+      "Stir on click-drag",
+      "Ignore mouse"
+    ]
+  },
+  "autopilot": {
+    "type": "checkbox",
+    "text": "Animate when idle",
+    "value": true
+  },
+  "idleDelay": {
+    "type": "slider",
+    "text": "Idle delay (seconds)",
+    "min": 0,
+    "max": 60,
+    "step": 1,
+    "value": 3
+  },
+  "autopilotCount": {
+    "type": "slider",
+    "text": "Idle stirrers",
+    "min": 1,
+    "max": 4,
+    "step": 1,
+    "value": 2
+  },
+  "autopilotSpeed": {
+    "type": "slider",
+    "text": "Idle stir speed",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.05,
+    "value": 1
+  },
+  "dyeSlow": {
+    "type": "color",
+    "text": "Dye colour (slow)",
+    "value": "#6600FA"
+  },
+  "dyeFast": {
+    "type": "color",
+    "text": "Dye colour (fast)",
+    "value": "#0284FF"
+  },
+  "particleSlow": {
+    "type": "color",
+    "text": "Particle colour (slow)",
+    "value": "#FF00DD"
+  },
+  "particleFast": {
+    "type": "color",
+    "text": "Particle colour (fast)",
+    "value": "#037AFF"
+  },
+  "background": {
+    "type": "color",
+    "text": "Background",
+    "value": "#000000"
+  },
+  "dyeBrightness": {
+    "type": "slider",
+    "text": "Dye brightness",
+    "min": 0,
+    "max": 3,
+    "step": 0.05,
+    "value": 1
+  },
+  "particleBrightness": {
+    "type": "slider",
+    "text": "Particle brightness",
+    "min": 0,
+    "max": 3,
+    "step": 0.05,
+    "value": 1
+  },
+  "dyeFade": {
+    "type": "slider",
+    "text": "Dye fade speed",
+    "min": 0.1,
+    "max": 3,
+    "step": 0.05,
+    "value": 1
+  },
+  "splatSize": {
+    "type": "slider",
+    "text": "Stir size",
+    "min": 0.25,
+    "max": 4,
+    "step": 0.05,
+    "value": 1
+  },
+  "pointSize": {
+    "type": "slider",
+    "text": "Particle size (px)",
+    "min": 1,
+    "max": 4,
+    "step": 1,
+    "value": 1
+  },
+  "respawn": {
+    "type": "slider",
+    "text": "Particle refresh rate",
+    "min": 0,
+    "max": 0.1,
+    "step": 0.005,
+    "value": 0.01
+  },
+  "maxFps": {
+    "type": "slider",
+    "text": "FPS limit (0 = none)",
+    "min": 0,
+    "max": 144,
+    "step": 1,
+    "value": 0
+  },
+  "resetParticles": {
+    "type": "button",
+    "text": "Reset particles",
+    "value": "Reset particles"
+  },
+  "clearFluid": {
+    "type": "button",
+    "text": "Stop fluid",
+    "value": "Stop fluid"
+  }
+}

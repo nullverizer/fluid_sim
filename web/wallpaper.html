@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Fluid wallpaper</title>
+<!--
+  fluid_sim: WebGL fluid + particles, rebuilt from haxiomic/GPU-Fluid-Experiments.
+  Licensed GPL-3.0. Source and credits: see README.md and LICENSE.
+-->
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="fluid"></canvas>
+<script src="js/config.js"></script>
+<script src="js/gl.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/app.js"></script>
+<script src="js/ui.js"></script>
+<script>FluidSim.start({ ui: false, quality: "auto" });</script>
+</body>
+</html>

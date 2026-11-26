@@ -1,0 +1,12 @@
+{
+  "AppVersion": "1.0.0.0",
+  "Title": "Fluid",
+  "Thumbnail": "thumbnail.jpg",
+  "Preview": "preview.jpg",
+  "Desc": "GPU fluid simulation with up to a million particles. Stir it with the mouse; it animates itself when idle. Rebuilt from haxiomic/GPU-Fluid-Experiments (GPL-3.0).",
+  "Author": "fluid_sim contributors, based on work by haxiomic",
+  "License": "GPL-3.0",
+  "Contact": "https://github.com/nullverizer/fluid_sim",
+  "Type": 1,
+  "FileName": "wallpaper.html"
+}

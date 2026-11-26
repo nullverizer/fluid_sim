@@ -1,0 +1,7 @@
+services:
+  fluid:
+    build: .
+    image: fluid_sim:latest
+    ports:
+      - "8080:8080"
+    restart: unless-stopped

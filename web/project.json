@@ -1,0 +1,242 @@
+{
+  "title": "Fluid",
+  "description": "GPU fluid simulation with up to a million particles. Stir it with the mouse; it animates itself when idle. Rebuilt from haxiomic/GPU-Fluid-Experiments (GPL-3.0).",
+  "file": "wallpaper.html",
+  "preview": "preview.jpg",
+  "type": "web",
+  "tags": [
+    "Abstract"
+  ],
+  "general": {
+    "supportsaudioprocessing": false,
+    "properties": {
+      "schemecolor": {
+        "order": 0,
+        "text": "ui_browse_properties_scheme_color",
+        "type": "color",
+        "value": "0.0078 0.5176 1"
+      },
+      "quality": {
+        "order": 1,
+        "text": "Quality",
+        "type": "combo",
+        "value": "auto",
+        "options": [
+          {
+            "label": "Auto",
+            "value": "auto"
+          },
+          {
+            "label": "Ultra low",
+            "value": "ultralow"
+          },
+          {
+            "label": "Low",
+            "value": "low"
+          },
+          {
+            "label": "Medium",
+            "value": "medium"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "Ultra high",
+            "value": "ultrahigh"
+          }
+        ]
+      },
+      "iterations": {
+        "order": 2,
+        "text": "Solver iterations (0 = quality default)",
+        "type": "slider",
+        "min": 0,
+        "max": 50,
+        "value": 0,
+        "fraction": false,
+        "precision": 0,
+        "step": 1
+      },
+      "showparticles": {
+        "order": 3,
+        "text": "Show particles",
+        "type": "bool",
+        "value": true
+      },
+      "showdye": {
+        "order": 4,
+        "text": "Show dye",
+        "type": "bool",
+        "value": true
+      },
+      "interaction": {
+        "order": 5,
+        "text": "Mouse",
+        "type": "combo",
+        "value": "hover",
+        "options": [
+          {
+            "label": "Stir on move",
+            "value": "hover"
+          },
+          {
+            "label": "Stir on click-drag",
+            "value": "drag"
+          },
+          {
+            "label": "Ignore mouse",
+            "value": "none"
+          }
+        ]
+      },
+      "autopilot": {
+        "order": 6,
+        "text": "Animate when idle",
+        "type": "bool",
+        "value": true
+      },
+      "idledelay": {
+        "order": 7,
+        "text": "Idle delay (seconds)",
+        "type": "slider",
+        "min": 0,
+        "max": 60,
+        "value": 3,
+        "fraction": false,
+        "precision": 0,
+        "step": 1
+      },
+      "autopilotcount": {
+        "order": 8,
+        "text": "Idle stirrers",
+        "type": "slider",
+        "min": 1,
+        "max": 4,
+        "value": 2,
+        "fraction": false,
+        "precision": 0,
+        "step": 1
+      },
+      "autopilotspeed": {
+        "order": 9,
+        "text": "Idle stir speed",
+        "type": "slider",
+        "min": 0.2,
+        "max": 3,
+        "value": 1,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "dyeslow": {
+        "order": 10,
+        "text": "Dye colour (slow)",
+        "type": "color",
+        "value": "0.4 0 0.9804"
+      },
+      "dyefast": {
+        "order": 11,
+        "text": "Dye colour (fast)",
+        "type": "color",
+        "value": "0.0078 0.5176 1"
+      },
+      "particleslow": {
+        "order": 12,
+        "text": "Particle colour (slow)",
+        "type": "color",
+        "value": "1 0 0.8667"
+      },
+      "particlefast": {
+        "order": 13,
+        "text": "Particle colour (fast)",
+        "type": "color",
+        "value": "0.0118 0.4784 1"
+      },
+      "background": {
+        "order": 14,
+        "text": "Background",
+        "type": "color",
+        "value": "0 0 0"
+      },
+      "dyebrightness": {
+        "order": 15,
+        "text": "Dye brightness",
+        "type": "slider",
+        "min": 0,
+        "max": 3,
+        "value": 1,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "particlebrightness": {
+        "order": 16,
+        "text": "Particle brightness",
+        "type": "slider",
+        "min": 0,
+        "max": 3,
+        "value": 1,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "dyefade": {
+        "order": 17,
+        "text": "Dye fade speed",
+        "type": "slider",
+        "min": 0.1,
+        "max": 3,
+        "value": 1,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "splatsize": {
+        "order": 18,
+        "text": "Stir size",
+        "type": "slider",
+        "min": 0.25,
+        "max": 4,
+        "value": 1,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.05
+      },
+      "pointsize": {
+        "order": 19,
+        "text": "Particle size (px)",
+        "type": "slider",
+        "min": 1,
+        "max": 4,
+        "value": 1,
+        "fraction": false,
+        "precision": 0,
+        "step": 1
+      },
+      "respawn": {
+        "order": 20,
+        "text": "Particle refresh rate",
+        "type": "slider",
+        "min": 0,
+        "max": 0.1,
+        "value": 0.01,
+        "fraction": true,
+        "precision": 3,
+        "step": 0.005
+      },
+      "maxfps": {
+        "order": 21,
+        "text": "FPS limit (0 = none)",
+        "type": "slider",
+        "min": 0,
+        "max": 144,
+        "value": 0,
+        "fraction": false,
+        "precision": 0,
+        "step": 1
+      }
+    }
+  }
+}
