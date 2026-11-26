@@ -1,6 +1,6 @@
 # fluid_sim
 
-A real-time GPU fluid simulation with up to a million particles, made to run in a browser tab or as a live desktop wallpaper. Move the mouse to stir it. It can optionally stir itself when you leave it alone.
+A real-time GPU fluid simulation with up to a million particles, made to run in a browser tab or as a live desktop wallpaper. Click and drag to stir it. It can optionally stir itself when you leave it alone.
 
 ![Screenshot](docs/screenshot.jpg)
 
@@ -10,10 +10,10 @@ This is a rebuild of [haxiomic/GPU-Fluid-Experiments](https://github.com/haxiomi
 
 - **No toolchain.** Five small script files, loaded with plain `<script>` tags, so it also works from `file://` inside wallpaper apps.
 - **Same simulation.** The solver (semi-Lagrangian advection, Jacobi pressure solve, free-slip walls), the particle step, the quality presets and the default colours are ported from the original shaders.
-- **Wallpaper features.** An optional idle autopilot that draws strokes on its own (off by default), a "stir on mouse move" mode (you can't click-drag on most desktops), Wallpaper Engine and Lively settings, an FPS cap, and a slow particle refresh so the particles don't clump after hours of running.
+- **Wallpaper features.** An optional idle autopilot that draws strokes on its own (off by default), an optional "stir on mouse move" mode for desktops where click-dragging is awkward, Wallpaper Engine and Lively settings, an FPS cap, and a slow particle refresh so the particles don't clump after hours of running.
 - **Frame-rate independent.** Fading and damping are scaled by frame time, so it looks the same at 30, 60 or 144 fps. Long frames (a tab returning from the background) are clamped so the fluid can't blow up.
 - **WebGL 2 first,** with a WebGL 1 fallback. It uses half-float textures for the fluid and full float only where precision matters (particle positions).
-- **Settings everywhere.** One settings list drives URL parameters, the in-page panel, and the Wallpaper Engine and Lively property lists.
+- **Settings everywhere.** One settings list drives URL parameters, the on-screen menu, and the Wallpaper Engine and Lively property lists.
 - **Removed:** analytics, social links, the iOS redirect and the dat.GUI dependency.
 
 ## Run it
@@ -47,8 +47,10 @@ There are two entry pages:
 
 | Page | Use |
 | --- | --- |
-| `index.html` | Website mode, with a settings panel (see [Settings panel](#settings-panel)). |
-| `wallpaper.html` | Wallpaper mode. No settings panel. Use this one in wallpaper apps, and change settings there or with URL parameters. |
+| `index.html` | The website entry point. |
+| `wallpaper.html` | The entry point the Wallpaper Engine and Lively packages use. It behaves the same as `index.html`. |
+
+Both pages have the on-screen [settings menu](#settings-menu).
 
 ## Use it as a wallpaper
 
@@ -58,7 +60,8 @@ Ready-made zips are attached to each [GitHub release](https://github.com/nullver
 
 1. In Wallpaper Engine, open the **Wallpaper Editor** > **Create Wallpaper** and pick `web/wallpaper.html` (or unzip `fluid-wallpaper-engine.zip` into `steamapps/common/wallpaper_engine/projects/myprojects/`).
 2. The included `project.json` gives you all the settings (quality, colours, idle animation, and so on) in Wallpaper Engine's properties panel.
-3. For mouse stirring, turn on **Settings > General > Mouse input** in Wallpaper Engine (it's usually on by default).
+3. For mouse stirring and the on-screen menu, turn on **Settings > General > Mouse input** in Wallpaper Engine (it's usually on by default). By default you click and drag on the desktop to stir; set **Mouse** to "Stir on move" if you'd rather it react to plain mouse movement.
+4. To change settings from the desktop, click the faint **⌄** chevron in the top-right corner of the screen. Wallpaper Engine doesn't pass the keyboard through to wallpapers, so the `H` shortcut won't work there, but the chevron and double-click do.
 
 ### Lively Wallpaper (Windows, free)
 
@@ -77,14 +80,14 @@ Any tool that can show a web page as the desktop background will work. Point it 
 
 Every setting can be set as a URL parameter, for example
 `wallpaper.html?quality=high&dyeFast=ff3a00&particleFast=ffaa00&autopilotCount=3`.
-The settings panel on `index.html` has a **Copy link with these settings** button that builds this for you.
+The on-screen settings menu has a **Copy link with these settings** button that builds this for you.
 
 | Parameter | Default | Meaning |
 | --- | --- | --- |
 | `quality` (or `q`) | `ultrahigh` | `auto`, `ultralow`, `low`, `medium`, `high`, `ultrahigh`. Auto starts at medium and steps down if the frame rate stays below `minFps`. If ultra high is too slow on your GPU, try `high` or `auto`. |
 | `iterations` | `0` | Pressure solver iterations, 1 to 50. 0 uses the quality preset. |
 | `showParticles`, `showDye` | `1` | Show or hide each layer. |
-| `interaction` | `hover` | `hover` stirs whenever the mouse moves, `drag` only while a button is held (the original behaviour), `none` ignores the mouse. |
+| `interaction` | `drag` | `drag` stirs only while a button is held (the original behaviour), `hover` stirs whenever the mouse moves, `none` ignores the mouse. |
 | `autopilot` | `0` | Animate on its own when there's no input. |
 | `idleDelay` | `3` | Seconds without input before the autopilot takes over. 0 means it always runs. |
 | `autopilotCount` | `2` | Number of invisible stirrers, 1 to 4. |
@@ -102,32 +105,35 @@ The settings panel on `index.html` has a **Copy link with these settings** butto
 | `fluidScale` | | Fluid grid size relative to the window (for example `0.25`), overriding the preset. |
 | `dpr` | `1` | Canvas pixel ratio. `device` renders at the screen's native density (sharper, slower). |
 | `minFps` | `22` | Auto quality steps down below this average. |
-| `ui` | `1` on index, `0` on wallpaper | Enable the settings panel. |
+| `menuButton` | `1` | Show the faint ⌄ menu chevron. With it off, open the menu with a double-click or `H`. |
+| `ui` | `1` | Set to `0` to remove the on-screen menu entirely. |
 | `stats` | `0` | Show an FPS and grid-size readout. |
 
-Keyboard (when the page has focus): `R` reset, `S` stop the fluid, `P` particles on/off, `D` dye on/off, `A` idle animation on/off, `H` settings panel.
+Keyboard (when the page has focus): `R` reset, `S` stop the fluid, `P` particles on/off, `D` dye on/off, `A` idle animation on/off, `H` settings menu.
 
-### Settings panel
+### Settings menu
 
-On `index.html` the panel is hidden and nothing is drawn over the fluid. To open it:
+A faint **⌄** chevron sits in the top-right corner (top-right so the Windows taskbar never covers it). To open the menu:
 
-- **Double-click** (or double-tap) anywhere on the fluid, or
-- press **`H`**, or
-- move the pointer into the **bottom-right corner**, where a small gear button appears, and click it.
+- click the **⌄** chevron, or
+- **double-click** (or double-tap) anywhere on the fluid, or
+- press **`H`** (not in Wallpaper Engine, which doesn't pass keys through).
 
-Close it with a click anywhere on the fluid, **`Esc`**, **`H`**, the **×** button, or another double-click. Add `?ui=0` to the URL to turn the panel off completely.
+Close it with the **×**, a click anywhere on the fluid, the chevron again, or **`Esc`**.
+
+The menu uses only buttons, checkboxes and sliders, with hue, saturation and brightness sliders for colours, so it works inside wallpaper hosts that can't open dropdowns or colour pickers. Changes made in the menu are saved in that browser or wallpaper host and come back after a restart. Settings you've changed in Wallpaper Engine's or Lively's own property panel take priority over saved menu settings. **Restore defaults** clears the saved settings. Turn off **Show menu button** to hide the chevron; double-click still opens the menu, and the setting is also in Wallpaper Engine's and Lively's property lists so you can bring the chevron back from there.
 
 ## Project layout
 
 ```
 web/                      the whole site (serve this folder)
-  index.html              website mode
-  wallpaper.html          wallpaper mode
+  index.html              website entry point
+  wallpaper.html          entry point for wallpaper apps
   js/config.js            settings list, URL parsing
   js/gl.js                WebGL context, float formats, programs, render targets
   js/sim.js               fluid solver and particle shaders
   js/app.js               render loop, input, autopilot, auto quality, wallpaper hooks
-  js/ui.js                settings panel
+  js/ui.js                on-screen settings menu
   project.json            Wallpaper Engine project (generated)
   LivelyInfo.json         Lively metadata (generated)
   LivelyProperties.json   Lively settings (generated)

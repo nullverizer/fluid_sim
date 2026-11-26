@@ -75,7 +75,7 @@
         "order": 5,
         "text": "Mouse",
         "type": "combo",
-        "value": "hover",
+        "value": "drag",
         "options": [
           {
             "label": "Stir on move",
@@ -236,6 +236,12 @@
         "fraction": false,
         "precision": 0,
         "step": 1
+      },
+      "menubutton": {
+        "order": 22,
+        "text": "Show menu button (⌄)",
+        "type": "bool",
+        "value": true
       }
     }
   }

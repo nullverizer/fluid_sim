@@ -33,7 +33,7 @@
   "interaction": {
     "type": "dropdown",
     "text": "Mouse",
-    "value": 0,
+    "value": 1,
     "items": [
       "Stir on move",
       "Stir on click-drag",
@@ -149,6 +149,11 @@
     "max": 144,
     "step": 1,
     "value": 0
+  },
+  "menuButton": {
+    "type": "checkbox",
+    "text": "Show menu button (⌄)",
+    "value": true
   },
   "resetParticles": {
     "type": "button",

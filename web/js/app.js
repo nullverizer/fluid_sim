@@ -105,6 +105,7 @@
     this.fpsSamples = [];
     this.monitorStart = now() + 4;
     this.fps = 0;
+    this.startTime = now();
   }
 
   App.prototype.init = function () {
@@ -171,13 +172,17 @@
   };
 
   // Sets one setting from any source (URL, panel, wallpaper host).
-  App.prototype.set = function (key, raw) {
+  // fromHost: the value came from Wallpaper Engine / Lively.
+  App.prototype.set = function (key, raw, fromHost) {
     var k = C.canonicalKey(key);
     if (k === 'resetParticles') { this.particles.reset(); return; }
     if (k === 'clearFluid') { this.fluid.clear(); return; }
     if (!k) return;
     var v = C.coerce(k, raw);
     if (v === undefined || this.cfg[k] === v) return;
+    // Wallpaper hosts send every property when the wallpaper loads. Values
+    // still at their default shouldn't undo what was saved from the on-screen menu.
+    if (fromHost && now() - this.startTime < 3 && v === C.defaults()[k]) return;
     this.cfg[k] = v;
     if (k === 'quality' || k === 'dpr') { this.monitorStart = now() + 4; this.fpsSamples = []; }
     if (k === 'dpr') this._resizeCanvas();
@@ -351,9 +356,25 @@
     document.body.appendChild(el);
   }
 
+  var STORAGE_KEY = 'fluid_sim.settings';
+  // Only menu settings are stored; URL-only extras (ui, stats, dpr...) are not.
+  function loadSaved() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch (e) { return {}; }
+  }
+  function saveSettings(cfg) {
+    var d = C.defaults(), out = {};
+    C.SCHEMA.forEach(function (s) { if (s.type !== 'button' && cfg[s.key] !== d[s.key]) out[s.key] = cfg[s.key]; });
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(out)); } catch (e) { /* storage blocked */ }
+  }
+
   FS.start = function (overrides) {
     var cfg = C.defaults();
     if (overrides) Object.keys(overrides).forEach(function (k) { cfg[k] = overrides[k]; });
+    var saved = loadSaved();
+    Object.keys(saved).forEach(function (k) {
+      var v = C.coerce(k, saved[k]);
+      if (v !== undefined) cfg[C.canonicalKey(k)] = v;
+    });
     C.fromQuery(location.search, cfg);
 
     var canvas = document.getElementById('fluid');
@@ -370,12 +391,19 @@
     window.wallpaperPropertyListener = {
       applyUserProperties: function (props) {
         Object.keys(props).forEach(function (k) {
-          if (props[k] && 'value' in props[k]) app.set(k, props[k].value);
+          if (props[k] && 'value' in props[k]) app.set(k, props[k].value, true);
         });
       }
     };
     // Lively Wallpaper customisation.
-    window.livelyPropertyListener = function (name, val) { app.set(name, val); };
+    window.livelyPropertyListener = function (name, val) { app.set(name, val, true); };
+
+    // Remember settings changed in the on-screen menu (per browser / wallpaper host).
+    var saveTimer;
+    app.onChange(function () {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(function () { saveSettings(cfg); }, 300);
+    });
 
     if (FS.ui) FS.ui.attach(app);
     return app;

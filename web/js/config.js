@@ -26,7 +26,7 @@
     { key: 'iterations', label: 'Solver iterations (0 = quality default)', type: 'range', min: 0, max: 50, step: 1, default: 0 },
     { key: 'showParticles', label: 'Show particles', type: 'bool', default: true },
     { key: 'showDye', label: 'Show dye', type: 'bool', default: true },
-    { key: 'interaction', label: 'Mouse', type: 'select', default: 'hover',
+    { key: 'interaction', label: 'Mouse', type: 'select', default: 'drag',
       options: [['hover', 'Stir on move'], ['drag', 'Stir on click-drag'], ['none', 'Ignore mouse']] },
     { key: 'autopilot', label: 'Animate when idle', type: 'bool', default: false },
     { key: 'idleDelay', label: 'Idle delay (seconds)', type: 'range', min: 0, max: 60, step: 1, default: 3 },
@@ -44,6 +44,7 @@
     { key: 'pointSize', label: 'Particle size (px)', type: 'range', min: 1, max: 4, step: 1, default: 1 },
     { key: 'respawn', label: 'Particle refresh rate', type: 'range', min: 0, max: 0.1, step: 0.005, default: 0.01 },
     { key: 'maxFps', label: 'FPS limit (0 = none)', type: 'range', min: 0, max: 144, step: 1, default: 0 },
+    { key: 'menuButton', label: 'Show menu button (⌄)', type: 'bool', default: true },
     { key: 'resetParticles', label: 'Reset particles', type: 'button' },
     { key: 'clearFluid', label: 'Stop fluid', type: 'button' }
   ];
